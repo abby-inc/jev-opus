@@ -86,7 +86,7 @@ export function parseMode(raw) {
 }
 export const config = {
     mode: process.env.JEV_OPUS_MODE,
-    model: process.env.JEV_OPUS_MODEL || 'claude-opus-5-5',
+    model: process.env.JEV_OPUS_MODEL || 'claude-opus-5-6',
     claudePath: process.env.JEV_OPUS_CLAUDE_PATH || undefined,
     minEffort: envEffort('JEV_OPUS_MIN_EFFORT', 'low'),
     maxEffort: envEffort('JEV_OPUS_MAX_EFFORT', 'high'),

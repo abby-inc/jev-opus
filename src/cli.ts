@@ -264,7 +264,7 @@ async function init(): Promise<string> {
     '# ANTHROPIC_API_KEY=',
     '# CLAUDE_CODE_OAUTH_TOKEN=',
     '',
-    '# JEV_OPUS_MODEL=claude-opus-5-5   # or claude-fable-5-2, claude-sonnet-5-5, claude-haiku-5-5',
+    '# JEV_OPUS_MODEL=claude-opus-5-6   # or claude-fable-5-2, claude-sonnet-5-5, claude-haiku-5-5',
     '# JEV_OPUS_MIN_EFFORT=low',
     '# JEV_OPUS_MAX_EFFORT=high',
     '# JEV_OPUS_MODE=shadow   # `jev-opus claude` asks Jev and logs, but forwards requests unchanged',
