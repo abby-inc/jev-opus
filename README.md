@@ -61,7 +61,7 @@ Normally, changing `effort` between requests changes the request prefix, which t
 
 Requirements:
 - Node ≥ 22.18
-- [Claude Code](https://code.claude.com) 2.1.280 or newer, logged in (`claude auth login`)
+- [Claude Code](https://code.claude.com) 2.1.354 or newer, logged in (`claude auth login`)
 - a Jev key, either a [TypeSafe](https://typesafe.ai) key (`apikey_…`) or an [OpenRouter](https://openrouter.ai/keys) key (`sk-or-…`), which reaches the same Jev model through TypeSafe. Without one, jev-opus still works, using local heuristics.
 
 ```bash

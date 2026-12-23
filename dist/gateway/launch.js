@@ -73,8 +73,8 @@ export function createGateway(jev, bounds, opts = {}) {
     });
 }
 /** `jev-opus claude [claude args…]`: gateway in-process + the normal interactive Claude Code on top of it. */
-/** Oldest Claude Code that accepts per-turn effort. */
-export const MIN_CLAUDE_VERSION = '2.1.280';
+/** Oldest Claude Code that knows Opus 5.6 and Sonnet 5.6. */
+export const MIN_CLAUDE_VERSION = '2.1.354';
 export function versionAtLeast(version, min) {
     const a = version.split('.').map(Number), b = min.split('.').map(Number);
     for (let i = 0; i < 3; i++)
@@ -101,7 +101,7 @@ export function checkClaude(bin, env) {
         where = execFileSync('/usr/bin/which', [bin], { encoding: 'utf8', env }).trim() || bin;
     }
     catch { /* keep bin */ }
-    return { ok: false, message: `"claude" on your PATH is Claude Code ${version} (${where}), which can't use Opus 5.5; ${MIN_CLAUDE_VERSION} or newer is needed. Update it (\`claude update\`, or \`brew upgrade claude-code@latest\`), remove the old copy, or set JEV_OPUS_CLAUDE_PATH to a newer one.` };
+    return { ok: false, message: `"claude" on your PATH is Claude Code ${version} (${where}), which can't use ${JEV_MODEL_NAME}; ${MIN_CLAUDE_VERSION} or newer is needed. Update it (\`claude update\`, or \`brew upgrade claude-code@latest\`), remove the old copy, or set JEV_OPUS_CLAUDE_PATH to a newer one.` };
 }
 /** Every distinct `claude` executable on PATH, in PATH order. */
 export function claudeCandidates(env) {

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Opus 5.6 is the default model, and Sonnet 5.6 is listed as "Sonnet 5.6 · Jev" (`jev/claude-sonnet-5-6`). `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL` pin the 5.6 versions. Opus 5.5 and Sonnet 5.5 stay available through `JEV_OPUS_MODEL`.
+- Opus 5.6 is the default model, and Sonnet 5.6 is listed as "Sonnet 5.6 · Jev" (`jev/claude-sonnet-5-6`). `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL` pin the 5.6 versions. Opus 5.5 and Sonnet 5.5 stay available through `JEV_OPUS_MODEL`. Claude Code 2.1.354 or newer is required (was 2.1.280).
 
 ## 0.5.0-abby.2 - 2026-11-10
 

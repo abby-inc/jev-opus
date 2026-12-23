@@ -248,9 +248,9 @@ test('Claude Code version guard', async () => {
     fs.writeFileSync(fake, '#!/bin/sh\necho "2.1.195 (Claude Code)"\n', { mode: 0o755 });
     const old = checkClaude(fake, { PATH: '/usr/bin:/bin' });
     assert.equal(old.ok, false);
-    assert.match(!old.ok ? old.message : '', /2\.1\.195.*2\.1\.280 or newer/);
-    fs.writeFileSync(fake, '#!/bin/sh\necho "2.1.281 (Claude Code)"\n', { mode: 0o755 });
-    assert.deepEqual(checkClaude(fake, { PATH: '/usr/bin:/bin' }), { ok: true, version: '2.1.281' });
+    assert.match(!old.ok ? old.message : '', /2\.1\.195.*2\.1\.354 or newer/);
+    fs.writeFileSync(fake, '#!/bin/sh\necho "2.1.354 (Claude Code)"\n', { mode: 0o755 });
+    assert.deepEqual(checkClaude(fake, { PATH: '/usr/bin:/bin' }), { ok: true, version: '2.1.354' });
     assert.equal(checkClaude(path.join(dir, 'missing'), { PATH: '/usr/bin:/bin' }).ok, false);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
@@ -265,9 +265,9 @@ test('an old claude earlier on PATH does not shadow a newer one', async () => {
     fs.mkdirSync(oldDir);
     fs.mkdirSync(newDir);
     fs.writeFileSync(path.join(oldDir, 'claude'), '#!/bin/sh\necho "2.1.195 (Claude Code)"\n', { mode: 0o755 });
-    fs.writeFileSync(path.join(newDir, 'claude'), '#!/bin/sh\necho "2.1.283 (Claude Code)"\n', { mode: 0o755 });
+    fs.writeFileSync(path.join(newDir, 'claude'), '#!/bin/sh\necho "2.1.357 (Claude Code)"\n', { mode: 0o755 });
     const env = { PATH: `${oldDir}:${newDir}:/usr/bin:/bin`, HOME: dir };
-    assert.deepEqual(resolveClaude(undefined, env), { ok: true, bin: path.join(newDir, 'claude'), version: '2.1.283' });
+    assert.deepEqual(resolveClaude(undefined, env), { ok: true, bin: path.join(newDir, 'claude'), version: '2.1.357' });
     // An explicit path is used as given, even when a newer copy exists.
     const pinned = resolveClaude(path.join(oldDir, 'claude'), env);
     assert.equal(pinned.ok, false);
