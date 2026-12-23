@@ -1,13 +1,13 @@
 ---
 name: jev
-description: Hand a task to Claude Opus 5.5 running under jev-opus, where the TypeSafe Jev reflex re-picks the effort level (low/medium/high) before every step without breaking the prompt cache. Use when the user asks to run something "with jev", "through jev-opus", or wants effort tuned automatically per step.
+description: Hand a task to Claude Opus 5.6 running under jev-opus, where the TypeSafe Jev reflex re-picks the effort level (low/medium/high) before every step without breaking the prompt cache. Use when the user asks to run something "with jev", "through jev-opus", or wants effort tuned automatically per step.
 argument-hint: <task to hand off>
 allowed-tools: Bash
 ---
 
 # Hand a task to jev-opus
 
-jev-opus runs the task in a **separate** Claude Code process on `claude-opus-5-5`. Jev picks that session's effort when the task starts and again after every tool batch. It cannot change the effort of the session you are in now; that is by design in Claude Code.
+jev-opus runs the task in a **separate** Claude Code process on `claude-opus-5-6`. Jev picks that session's effort when the task starts and again after every tool batch. It cannot change the effort of the session you are in now; that is by design in Claude Code.
 
 ## Run it
 

@@ -1,6 +1,6 @@
 ---
 name: jev-route
-description: Show which Opus 5.5 effort level (low/medium/high) the TypeSafe Jev reflex would pick for a task, and why, without running it. Use when the user asks how hard Jev thinks a task is or what effort it would use.
+description: Show which Opus 5.6 effort level (low/medium/high) the TypeSafe Jev reflex would pick for a task, and why, without running it. Use when the user asks how hard Jev thinks a task is or what effort it would use.
 argument-hint: <task to classify>
 allowed-tools: Bash
 ---

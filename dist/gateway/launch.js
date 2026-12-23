@@ -24,9 +24,9 @@ export function gatewayClientEnv(baseUrl, authToken) {
         ANTHROPIC_CUSTOM_MODEL_OPTION_NAME: `${JEV_MODEL_NAME} · Jev`,
         ANTHROPIC_CUSTOM_MODEL_OPTION_DESCRIPTION: `${JEV_MODEL_NAME} with effort re-picked every step by Jev (low/medium/high), cache-safe`,
         // Behind a non-Anthropic base URL Claude Code falls back to its built-in alias map (fable → 5.1); pin each family.
-        ANTHROPIC_DEFAULT_OPUS_MODEL: 'claude-opus-5-5',
+        ANTHROPIC_DEFAULT_OPUS_MODEL: 'claude-opus-5-6',
         ANTHROPIC_DEFAULT_FABLE_MODEL: 'claude-fable-5-2',
-        ANTHROPIC_DEFAULT_SONNET_MODEL: 'claude-sonnet-5-5',
+        ANTHROPIC_DEFAULT_SONNET_MODEL: 'claude-sonnet-5-6',
         // Claude Code turns tool search off behind a non-Anthropic base URL, loading every MCP schema into each prompt.
         ENABLE_TOOL_SEARCH: 'true',
     };
@@ -73,8 +73,8 @@ export function createGateway(jev, bounds, opts = {}) {
     });
 }
 /** `jev-opus claude [claude args…]`: gateway in-process + the normal interactive Claude Code on top of it. */
-/** Oldest Claude Code that accepts claude-opus-5-5 and per-turn effort. */
-export const MIN_CLAUDE_VERSION = '2.1.280';
+/** Oldest Claude Code that knows Opus 5.6 and Sonnet 5.6. */
+export const MIN_CLAUDE_VERSION = '2.1.354';
 export function versionAtLeast(version, min) {
     const a = version.split('.').map(Number), b = min.split('.').map(Number);
     for (let i = 0; i < 3; i++)
@@ -101,7 +101,7 @@ export function checkClaude(bin, env) {
         where = execFileSync('/usr/bin/which', [bin], { encoding: 'utf8', env }).trim() || bin;
     }
     catch { /* keep bin */ }
-    return { ok: false, message: `"claude" on your PATH is Claude Code ${version} (${where}), which can't use Opus 5.5; ${MIN_CLAUDE_VERSION} or newer is needed. Update it (\`claude update\`, or \`brew upgrade claude-code@latest\`), remove the old copy, or set JEV_OPUS_CLAUDE_PATH to a newer one.` };
+    return { ok: false, message: `"claude" on your PATH is Claude Code ${version} (${where}), which can't use ${JEV_MODEL_NAME}; ${MIN_CLAUDE_VERSION} or newer is needed. Update it (\`claude update\`, or \`brew upgrade claude-code@latest\`), remove the old copy, or set JEV_OPUS_CLAUDE_PATH to a newer one.` };
 }
 /** Every distinct `claude` executable on PATH, in PATH order. */
 export function claudeCandidates(env) {
@@ -216,7 +216,7 @@ export function statusLineText(raw, statusDir) {
     // A saved decision belongs to Jev: with another model selected it is stale.
     const s = session && (jev || !model.trim()) ? readStatus(statusDir, session) : null;
     if (!s)
-        return `◆ Jev ${jev ? 'waiting for the first step' : 'off (pick "Opus 5.5 · Jev" in /model)'}`;
+        return `◆ Jev ${jev ? 'waiting for the first step' : `off (pick "${JEV_MODEL_NAME} · Jev" in /model)`}`;
     return formatStatusLine(s);
 }
 /** "◆ Jev · MEDIUM → HIGH → MEDIUM · verifying": the current prompt's whole path, newest last. */

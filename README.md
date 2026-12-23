@@ -1,4 +1,4 @@
-<h1 align="center"><img src="assets/banner.svg" width="860" alt="jev-opus: Claude Opus 5.5 with effort re-picked by Jev at every step (medium, then high after a failing test, back to medium once it passes) over one unbroken prompt cache"></h1>
+<h1 align="center"><img src="assets/banner.svg" width="860" alt="jev-opus: Claude Opus 5.6 with effort re-picked by Jev at every step (medium, then high after a failing test, back to medium once it passes) over one unbroken prompt cache"></h1>
 
 ## Abby fork
 
@@ -9,7 +9,7 @@ This is the [abby-inc](https://github.com/abby-inc/jev-opus) fork of [WXK-AI/jev
 3. **Ceiling `high`.** `xhigh` and `max` are reachable only with an explicit `JEV_OPUS_MAX_EFFORT`.
 4. **Pinned skills.** The plugin skills run your local `jev-opus`, else an exact pinned version, never `npx jev-opus@latest`.
 
-Your own `--model` is never replaced and all other CLI arguments go to Claude Code. Without `--model`, `jev-opus claude` selects the "Opus 5.5 · Jev" model (`JEV_OPUS_MODEL` can select `claude-fable-5-2`, `claude-sonnet-5-5` or `claude-haiku-5-5` instead; all four are listed by the gateway's `/v1/models`); with another model there is no routing (shadow mode still observes it).
+Your own `--model` is never replaced and all other CLI arguments go to Claude Code. Without `--model`, `jev-opus claude` selects the "Opus 5.6 · Jev" model (`JEV_OPUS_MODEL` can select `claude-fable-5-2`, `claude-sonnet-5-6` or `claude-haiku-5-5` instead; all of them, plus Opus 5.5 and Sonnet 5.5, are listed by the gateway's `/v1/models`); with another model there is no routing (shadow mode still observes it).
 
 Install from source (no npm release of the fork yet):
 
@@ -27,7 +27,7 @@ Or without cloning: `npx -y github:abby-inc/jev-opus#v0.5.0-abby.2 claude`.
 ---
 
 
-**Claude Opus 5.5 with the effort level re-decided at every step, without breaking the prompt cache.**
+**Claude Opus 5.6 with the effort level re-decided at every step, without breaking the prompt cache.**
 
 [![npm](https://img.shields.io/npm/v/jev-opus)](https://www.npmjs.com/package/jev-opus) [![ci](https://github.com/WXK-AI/jev-opus/actions/workflows/ci.yml/badge.svg)](https://github.com/WXK-AI/jev-opus/actions/workflows/ci.yml)
 
@@ -37,7 +37,7 @@ npm install -g jev-opus && jev-opus init && jev-opus claude
 
 <p align="center"><img src="assets/demo.svg" width="860" alt="Effort switches medium → high → medium inside one Claude Code prompt while the prompt cache keeps growing"></p>
 
-jev-opus runs Claude Code on `claude-opus-5-5`, either your normal interactive `claude` with an "Opus 5.5 · Jev" entry in `/model`, or a session it drives itself. The [TypeSafe Jev](https://typesafe.ai) System-1 reflex picks the effort level when a prompt arrives, then again after every tool batch, before Claude's next API call. A failing test raises the next step's effort. Once the same check passes, it steps back down. All of this happens inside one prompt.
+jev-opus runs Claude Code on `claude-opus-5-6`, either your normal interactive `claude` with an "Opus 5.6 · Jev" entry in `/model`, or a session it drives itself. The [TypeSafe Jev](https://typesafe.ai) System-1 reflex picks the effort level when a prompt arrives, then again after every tool batch, before Claude's next API call. A failing test raises the next step's effort. Once the same check passes, it steps back down. All of this happens inside one prompt.
 
 A real run in Claude Code 2.1.281, fixing two bugs in a date library (`jev-opus audit` output):
 
@@ -52,7 +52,7 @@ D-b73cb943 · HIGH → MEDIUM · 1 attempts (completed) · 175 observed output t
 
 ## Why the cache survives
 
-Normally, changing `effort` between requests changes the request prefix, which throws away the prompt cache. Opus 5.5 also accepts effort as a **per-message statement** inside the conversation. jev-opus only ever changes effort that way, and it keeps every statement in place on later requests, so the history the model saw never changes. Two modes, same guarantee:
+Normally, changing `effort` between requests changes the request prefix, which throws away the prompt cache. Opus 5.6 also accepts effort as a **per-message statement** inside the conversation. jev-opus only ever changes effort that way, and it keeps every statement in place on later requests, so the history the model saw never changes. Two modes, same guarantee:
 
 - **`jev-opus claude` (gateway):** your normal Claude Code → local gateway → Jev decides → effort statement inserted before the turn it governs → Anthropic API.
 - **`jev-opus "task"` (driver):** runs Claude Code headless via the Agent SDK. After each tool batch, a hook calls `applyFlagSettings({ effortLevel })`, which Claude Code sends as a per-turn statement.
@@ -61,13 +61,13 @@ Normally, changing `effort` between requests changes the request prefix, which t
 
 Requirements:
 - Node ≥ 22.18
-- [Claude Code](https://code.claude.com) 2.1.280 or newer, logged in (`claude auth login`)
+- [Claude Code](https://code.claude.com) 2.1.354 or newer, logged in (`claude auth login`)
 - a Jev key, either a [TypeSafe](https://typesafe.ai) key (`apikey_…`) or an [OpenRouter](https://openrouter.ai/keys) key (`sk-or-…`), which reaches the same Jev model through TypeSafe. Without one, jev-opus still works, using local heuristics.
 
 ```bash
 npm install -g jev-opus      # or run anything without installing: npx jev-opus …
 jev-opus init       # asks for your Jev key and writes ~/.config/jev-opus/.env (the first `jev-opus` run also asks, if you skip this)
-jev-opus doctor     # checks Claude Code, your credential, Jev, and a real Opus 5.5 call
+jev-opus doctor     # checks Claude Code, your credential, Jev, and a real Opus 5.6 call
 ```
 
 ## Effort range
@@ -110,13 +110,13 @@ Inside the interactive session:
 
 Within the range, Jev picks the starting level from the task's difficulty, raises it when checks fail, and lowers it once they pass. Running `/effort <level>` yourself in Claude Code overrides Jev until your next prompt.
 
-## Use it in your normal Claude Code: "Opus 5.5 · Jev" in `/model`
+## Use it in your normal Claude Code: "Opus 5.6 · Jev" in `/model`
 
 ```bash
 jev-opus claude                 # any `claude` arguments work: jev-opus claude -c, jev-opus claude -p "…"
 ```
 
-This opens the regular interactive Claude Code, the same interface, tools and approvals. It adds a model entry, **Opus 5.5 · Jev**, and selects it for you. While that model is selected, Jev re-picks the effort before every API call. Pick any other model in `/model` and requests pass through untouched.
+This opens the regular interactive Claude Code, the same interface, tools and approvals. It adds a model entry, **Opus 5.6 · Jev**, and selects it for you. While that model is selected, Jev re-picks the effort before every API call. Pick any other model in `/model` and requests pass through untouched.
 
 ### Seeing the effort change
 
@@ -203,7 +203,7 @@ The repo is also a plugin marketplace. In Claude Code (CLI or desktop app):
 /plugin install jev-opus@jev-opus
 ```
 
-- `/jev-opus:jev <task>` hands the task to a Jev-steered Opus 5.5 run and reports back the result, the effort path and the cache stats. This works inside any chat, desktop app included.
+- `/jev-opus:jev <task>` hands the task to a Jev-steered Opus 5.6 run and reports back the result, the effort path and the cache stats. This works inside any chat, desktop app included.
 - `/jev-opus:jev-route <task>` shows the effort Jev would pick, and why.
 
 A plugin can't retune the chat it runs in. Claude Code hooks can't set effort, and the desktop app refuses to let a session change its own effort. For that, use `jev-opus claude`.
@@ -281,7 +281,7 @@ import { JevOpusSession, EffortRouter, JevClient, childEnv } from 'jev-opus';
 
 const router = new EffortRouter({ jev: new JevClient(), bounds: { min: 'low', max: 'high' } });
 const session = new JevOpusSession({
-  router, cwd: process.cwd(), model: 'claude-opus-5-5', env: childEnv().env,
+  router, cwd: process.cwd(), model: 'claude-opus-5-6', env: childEnv().env,
   permissionMode: 'acceptEdits', settingSources: ['project', 'local'],
 });
 const report = await session.send('fix the failing tests');
