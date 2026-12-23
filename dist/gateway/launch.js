@@ -26,7 +26,7 @@ export function gatewayClientEnv(baseUrl, authToken) {
         // Behind a non-Anthropic base URL Claude Code falls back to its built-in alias map (fable → 5.1); pin each family.
         ANTHROPIC_DEFAULT_OPUS_MODEL: 'claude-opus-5-6',
         ANTHROPIC_DEFAULT_FABLE_MODEL: 'claude-fable-5-2',
-        ANTHROPIC_DEFAULT_SONNET_MODEL: 'claude-sonnet-5-5',
+        ANTHROPIC_DEFAULT_SONNET_MODEL: 'claude-sonnet-5-6',
         // Claude Code turns tool search off behind a non-Anthropic base URL, loading every MCP schema into each prompt.
         ENABLE_TOOL_SEARCH: 'true',
     };
@@ -216,7 +216,7 @@ export function statusLineText(raw, statusDir) {
     // A saved decision belongs to Jev: with another model selected it is stale.
     const s = session && (jev || !model.trim()) ? readStatus(statusDir, session) : null;
     if (!s)
-        return `◆ Jev ${jev ? 'waiting for the first step' : 'off (pick "Opus 5.5 · Jev" in /model)'}`;
+        return `◆ Jev ${jev ? 'waiting for the first step' : `off (pick "${JEV_MODEL_NAME} · Jev" in /model)`}`;
     return formatStatusLine(s);
 }
 /** "◆ Jev · MEDIUM → HIGH → MEDIUM · verifying": the current prompt's whole path, newest last. */
